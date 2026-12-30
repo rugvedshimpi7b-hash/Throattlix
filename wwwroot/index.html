@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Throattlix | API Rate Limiter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Navigation Bar -->
+
+        <header class="navbar">
+
+            <div class="logo">
+                ⚡ Throattlix
+            </div>
+
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <span id="serverStatus">Not tested</span>
+            </div>
+
+        </header>
+
+        <!-- Dashboard Heading -->
+
+        <section class="heading">
+
+            <h1>Rate Limit Dashboard</h1>
+
+            <p>
+                Monitor API traffic and test request limits
+                in real time.
+            </p>
+
+        </section>
+
+        <!-- Statistics Cards -->
+
+        <section class="stats-grid">
+
+            <div class="card">
+
+                <p>Total Requests</p>
+
+                <h2 id="totalRequests">0</h2>
+
+                <span>Current session</span>
+
+            </div>
+
+            <div class="card success">
+
+                <p>Allowed Requests</p>
+
+                <h2 id="allowedRequests">0</h2>
+
+                <span>HTTP 200</span>
+
+            </div>
+
+            <div class="card danger">
+
+                <p>Blocked Requests</p>
+
+                <h2 id="blockedRequests">0</h2>
+
+                <span>HTTP 429</span>
+
+            </div>
+
+            <div class="card remaining">
+
+                <p>Remaining Requests</p>
+
+                <h2 id="remainingRequests">--</h2>
+
+                <span>Current window</span>
+
+            </div>
+
+        </section>
+
+        <!-- Main Dashboard -->
+
+        <section class="dashboard-grid">
+
+            <!-- API Testing Panel -->
+
+            <div class="panel">
+
+                <h2>API Testing</h2>
+
+                <div class="endpoint">
+
+                    <span class="method">GET</span>
+
+                    <code>/api/test</code>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button id="sendBtn" class="primary-btn">
+                        Send Request
+                    </button>
+
+                    <button id="burstBtn" class="secondary-btn">
+                        ⚡ Burst Test (10)
+                    </button>
+
+                </div>
+
+                <div class="response-box">
+
+                    <p>Latest Response</p>
+
+                    <div id="responseMessage"
+                         aria-live="polite">
+
+                        Waiting for a request...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Rate Limit Monitor -->
+
+            <div class="panel">
+
+                <h2>Rate Limit Monitor</h2>
+
+                <div class="timer-container">
+
+                    <div class="timer-circle">
+
+                        <h2 id="countdown">--</h2>
+
+                        <span>Seconds</span>
+
+                    </div>
+
+                </div>
+
+                <p class="timer-label">
+                    Until next reset
+                </p>
+
+                <div class="quota-info">
+
+                    <span>Quota Usage</span>
+
+                    <span id="quotaText">-- / --</span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         id="progressFill">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Request History -->
+
+        <section class="history-panel">
+
+            <div class="history-header">
+
+                <h2>Request History</h2>
+
+                <button id="clearBtn">
+                    Clear History
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Time</th>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Status</th>
+                            <th>Latency</th>
+                            <th>Remaining</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="requestHistory">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No requests sent yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+                © 2026 Throattlix. All rights reserved.
+            </p>
+
+            <p>
+                Designed &amp; Developed by
+                <strong>Rugved Shimpi</strong>
+            </p>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
